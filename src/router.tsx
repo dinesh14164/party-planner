@@ -6,6 +6,7 @@ import { SignUp } from './pages/SignUp';
 import { Dashboard } from './pages/Dashboard';
 import { PartyDetail } from './pages/PartyDetail';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { PublicOnlyRoute } from './components/auth/PublicOnlyRoute';
 
 const router = createBrowserRouter([
   {
@@ -17,11 +18,19 @@ const router = createBrowserRouter([
       },
       {
         path: '/login',
-        element: <Login />,
+        element: (
+          <PublicOnlyRoute>
+            <Login />
+          </PublicOnlyRoute>
+        ),
       },
       {
         path: '/signup',
-        element: <SignUp />,
+        element: (
+          <PublicOnlyRoute>
+            <SignUp />
+          </PublicOnlyRoute>
+        ),
       },
       {
         path: '/dashboard',
