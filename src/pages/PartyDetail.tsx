@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import type { PartyWithDetails, Guest, Task, Budget } from '../types';
+import type { PartyWithDetails, Guest } from '../types';
 import { partyApi } from '../utils/partyApi';
 import { guestApi } from '../utils/guestApi';
 import { taskApi } from '../utils/taskApi';
@@ -17,7 +17,11 @@ export function PartyDetail() {
 
     // Guest form state
     const [showGuestForm, setShowGuestForm] = useState(false);
-    const [guestForm, setGuestForm] = useState({ name: '', phone: '', status: 'invited' as const });
+    const [guestForm, setGuestForm] = useState<{ name: string; phone: string; status: Guest['status'] }>({
+        name: '',
+        phone: '',
+        status: 'invited'
+    });
 
     // Task form state
     const [showTaskForm, setShowTaskForm] = useState(false);
